@@ -1,6 +1,6 @@
 package kenakata;
 
-import kenakata.catalog.DigitalGood;
+import kenakata.catalogh.DigitalGood;
 import kenakata.catalog.FreshGood;
 import kenakata.catalog.GiftWrap;
 import kenakata.catalog.ExpressHandling;
