@@ -69,6 +69,10 @@ public abstract class CatalogItem implements Chargeable {
     }
     public long getUnitPrice(){
         return unitPrice;
+
+    }
+    public String getTitle(){
+        return title;
     }
 }
 
