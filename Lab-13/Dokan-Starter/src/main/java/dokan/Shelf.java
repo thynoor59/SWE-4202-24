@@ -1,5 +1,6 @@
 package dokan;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -28,59 +29,103 @@ import java.util.List;
  * you will have reinvented the intern's PAIN 2. {@code items()} must not let the
  * caller change the shelf.
  */
-public final class Shelf<T extends Item> {
+public class Shelf<T extends Item> {
+    private final List<T> items;
+    private final int capacity;
 
     public Shelf(int capacity) {
-        throw new UnsupportedOperationException("TODO: Shelf constructor");
+        if (capacity <= 0) {
+            throw new IllegalArgumentException("Capacity must be positive");
+        }
+        this.items = new ArrayList<>(capacity);
+        this.capacity = capacity;
+    }
+
+    public int capacity() {
+        return capacity;
+    }
+
+    public int size() {
+        return items.size();
+    }
+
+    public boolean isFull() {
+        return items.size() >= capacity;
+    }
+
+    public boolean isEmpty() {
+        return items.isEmpty();
     }
 
     /** Puts an item on the shelf. Returns false, without adding, if the shelf is full. */
     public boolean add(T item) {
-        throw new UnsupportedOperationException("TODO: Shelf.add");
+        if (isFull()) {
+            return false;
+        }
+        return items.add(item);
     }
 
     public T get(int index) {
-        throw new UnsupportedOperationException("TODO: Shelf.get");
+        return items.get(index);
     }
 
-    public int size() {
-        throw new UnsupportedOperationException("TODO: Shelf.size");
+    /** Removes an item at a specific position and closes the gap. */
+    public T remove(int index) {
+        return items.remove(index);
     }
 
-    public int capacity() {
-        throw new UnsupportedOperationException("TODO: Shelf.capacity");
-    }
-
-    public boolean isFull() {
-        throw new UnsupportedOperationException("TODO: Shelf.isFull");
-    }
-
-    public boolean isEmpty() {
-        throw new UnsupportedOperationException("TODO: Shelf.isEmpty");
-    }
-
+    /** Checks if an item with this name exists on the shelf. */
     public boolean contains(String name) {
-        throw new UnsupportedOperationException("TODO: Shelf.contains");
+        for (T item : items) {
+            if (item.name().equals(name)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** Takes the first item with this name off the shelf. True if one was there. */
     public boolean remove(String name) {
-        throw new UnsupportedOperationException("TODO: Shelf.remove");
+        for (int i = 0; i < items.size(); i++) {
+            if (items.get(i).name().equals(name)) {
+                items.remove(i);
+                return true;
+            }
+        }
+        return false;
     }
 
     /** What everything on the shelf is worth. This is the method the bound pays for. */
-    public int totalPriceTaka() {
-        throw new UnsupportedOperationException("TODO: Shelf.totalPriceTaka");
+    public long totalPriceTaka() {
+        long total = 0;
+        for (T item : items) {
+            total += item.priceTaka();
+        }
+        return total;
     }
 
     /** The items, as a list the caller cannot use to change the shelf. */
     public List<T> items() {
-        throw new UnsupportedOperationException("TODO: Shelf.items");
+        return java.util.Collections.unmodifiableList(items);
+    }
+
+    /** Finds the cheapest item on the shelf. Returns Box<T> instead of null. */
+    public Box<T> cheapest() {
+        if (items.isEmpty()) {
+            return Box.empty();
+        }
+        T cheapest = items.get(0);
+        for (T item : items) {
+            if (item.priceTaka() < cheapest.priceTaka()) {
+                cheapest = item;
+            }
+        }
+        return Box.of(cheapest);
     }
 
     @Override
     public String toString() {
         // The test cases print shelves, so this should look like a list.
-        throw new UnsupportedOperationException("TODO: Shelf.toString");
+        return items.toString();
     }
 }

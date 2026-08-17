@@ -36,11 +36,24 @@ public final class Pair<A, B> {
      * the values, and the compiler will hold you to it. The body is one line.
      */
     public Pair<B, A> swapped() {
-        throw new UnsupportedOperationException("TODO: Pair.swapped");
+       return new Pair<>(second, first);
+    }
+    @Override
+    public String toString(){
+        return"("+ first + ", "+ second + ")";
     }
 
     @Override
-    public String toString() {
-        return "(" + first + ", " + second + ")";
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof Pair)) return false;
+        Pair<?, ?> other = (Pair<?, ?>) obj;
+        return Objects.equals(first, other.first) &&
+                Objects.equals(second, other.second);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(first, second);
     }
 }

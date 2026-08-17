@@ -22,33 +22,60 @@ package dokan;
  * </ul>
  */
 public final class Box<T> {
+    private final T value;
+    private Box(T value){
+        this.value=value;
+    }
 
     /** A box holding {@code value}. Refuse null: a full box holding nothing is a lie. */
     public static <T> Box<T> of(T value) {
-        throw new UnsupportedOperationException("TODO: Box.of");
+       if(value==null){
+          throw new NullPointerException("cannot put null in box");
+       }
+       return new Box<>(value);
     }
 
     /** An empty box. */
     public static <T> Box<T> empty() {
-        throw new UnsupportedOperationException("TODO: Box.empty");
+       return new Box<>(null);
     }
 
     public boolean isEmpty() {
-        throw new UnsupportedOperationException("TODO: Box.isEmpty");
+        return value==null;
     }
 
     /** The value inside. Opening an empty box is a programming mistake, so throw. */
     public T get() {
-        throw new UnsupportedOperationException("TODO: Box.get");
+       if (value==null){
+           throw new IllegalStateException("cannot get value from empty box");
+       }
+       return value;
     }
 
     /** The value inside, or {@code fallback} if the box is empty. */
     public T orElse(T fallback) {
-        throw new UnsupportedOperationException("TODO: Box.orElse");
+        return value!= null?value :
+                fallback;
     }
 
     @Override
-    public String toString() {
-        throw new UnsupportedOperationException("TODO: Box.toString");
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof Box)) return false;
+        Box<?> other = (Box<?>) obj;
+        if (value == null) return other.value == null;
+        return value.equals(other.value);
+    }
+
+    @Override
+    public int hashCode() {
+        return value == null ? 0 : value.hashCode();
+    }
+    @Override
+    public String toString(){
+        if (value==null){
+            return "Box(empty)";
+        }
+        return "Box("+ value.toString()+")";
     }
 }
